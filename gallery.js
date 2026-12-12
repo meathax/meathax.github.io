@@ -1,4 +1,3 @@
-const menu = document.querySelector('details')
 const viewer = document.querySelector('dialog')
 const items = [...document.querySelectorAll('section a')]
 const [previous, next, closeButton] = viewer.querySelectorAll('button')
@@ -24,14 +23,7 @@ closeButton.onclick = () => viewer.close()
 viewer.onclick = event => {
   if (event.target === viewer) viewer.close()
 }
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) menu.open = false
-})
 document.addEventListener('keydown', event => {
-  if (menu.open && event.key === 'Escape') {
-    menu.open = false
-    menu.querySelector('summary').focus()
-  }
   if (!viewer.open) return
   if (event.key === 'ArrowLeft') show(index - 1)
   if (event.key === 'ArrowRight') show(index + 1)

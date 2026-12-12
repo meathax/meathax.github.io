@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 74">
+  <title>Meathax</title>
+  <defs>
+    <linearGradient id="steel" x2=".32" y2="1">
+      <stop stop-color="#fff8dc"/><stop offset=".48" stop-color="#ece6db"/>
+      <stop offset=".5" stop-color="#c7c4c1"/><stop offset="1" stop-color="#878a93"/>
+    </linearGradient>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#ff6043"/><stop offset="1" stop-color="#d30d26"/>
+    </linearGradient>
+    <path id="a" fill-rule="evenodd" d="M0 40 8 0H26L34 40H22L21 33H13L12 40ZM14 25H20L17 8Z"/>
+  </defs>
+  <g transform="translate(2 40) rotate(-32)">
+    <path fill="url(#steel)" fill-rule="evenodd" d="M0 0H75V8H48Q43 8 43 15V34Q20 37 0 31ZM6 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
+    <path fill="#fff6df" d="M0 25Q19 31 43 29V34Q20 37 0 31Z"/>
+    <path fill="url(#red)" d="M48 0Q54 -1 61 0L78 -1Q83 -1 82 6L81 11Q78 14 73 10L48 9Z"/>
+    <path fill="#ffb390" d="M49 0H79L78 1.5H49Z"/>
+    <g fill="#fff1cf"><circle cx="55" cy="4.5" r="1.8"/><circle cx="74" cy="4.5" r="1.8"/></g>
+    <path fill="#ed2330" d="M0 21 8 26 6 22 14 29 25 32 19 28 35 34Q15 35 0 31Z"/>
+  </g>
+  <g transform="translate(83 16) skewX(-9)" fill="#fff0da">
+    <path d="M0 40V0H13L19 17 25 0H38V40H27V18L21 33H16L11 18V40Z"/>
+    <path d="M41 0H69V9H53V15H66V24H53V31H69V40H41Z"/>
+    <use href="#a" x="70"/>
+    <path d="M100 0H132V10H122V40H110V10H100Z"/>
+    <g fill="url(#red)">
+      <path d="M135 0H147V15H156V0H168V40H156V25H147V40H135Z"/>
+      <use href="#a" x="170"/>
+      <path d="M203 0H217L222 11 227 0H241L229 19 241 40H227L221 28 215 40H201L214 19Z"/>
+    </g>
+    <path fill="#f33332" d="M0 45H235L-4 50Z"/>
+  </g>
+</svg>

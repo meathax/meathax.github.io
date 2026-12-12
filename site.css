@@ -21,7 +21,7 @@ body {
 }
 a { color:inherit; text-decoration:none }
 header, main { width:min(1160px,92%); margin:auto }
-header,.brand,summary,.links,dialog div { display:flex; align-items:center }
+header,.brand,.links,dialog div { display:flex; align-items:center }
 header {
   height:68px;
   justify-content:space-between;
@@ -29,24 +29,23 @@ header {
   position:relative;
   z-index:2;
 }
-.brand { font-size:14px; font-weight:900; letter-spacing:.16em; gap:10px }
-.brand svg { width:28px; color:var(--accent) }
-summary { cursor:pointer; gap:12px; padding:12px 3px; font-size:14px }
-summary::-webkit-details-marker { display:none }
-summary span {
-  width:8px; height:8px;
-  border:solid var(--secondary); border-width:0 2px 2px 0;
-  transform:translateY(-2px) rotate(45deg);
+.brand img { display:block; width:clamp(164px,24vw,204px); height:auto }
+nav ul { display:flex; margin:0; padding:0; list-style:none; gap:6px }
+nav a {
+  display:block;
+  padding:0 20px;
+  line-height:66px;
+  font-size:15px;
+  color:#ccc6c4;
+  text-align:center;
+  border-bottom:2px solid transparent;
 }
-details[open] span { transform:translateY(2px) rotate(225deg) }
-details div {
-  position:absolute; right:0; top:90%;
-  background:#101013; border:1px solid var(--edge);
-  padding:6px; box-shadow:0 16px 40px #000b;
+nav a:hover { color:white; background:#ffffff0a }
+nav [aria-current] {
+  color:var(--accent);
+  border-color:currentColor;
+  background:linear-gradient(transparent,color-mix(in srgb,currentColor 10%,transparent));
 }
-details a { display:block; padding:13px 20px }
-details a:hover { background:#ffffff10 }
-[aria-current],summary:hover { color:var(--accent) }
 h1 { margin:clamp(16px,2vw,34px) auto 0; max-width:1040px; mix-blend-mode:screen }
 h1 img { width:100%; display:block; aspect-ratio:3; object-fit:contain }
 .gauntlet h1 img { mask-image:linear-gradient(transparent,#000 5%) }
@@ -102,7 +101,13 @@ button:hover { border-color:currentColor }
 :focus-visible { outline:3px solid white !important; outline-offset:3px !important }
 body:has(dialog[open]) { overflow:hidden }
 @media(max-width:760px) {
-  header { height:58px }
+  header { height:auto; flex-direction:column; padding-top:15px; gap:6px }
+  nav { width:100% }
+  nav ul { justify-content:center }
+  nav a { padding:10px 6px; line-height:1.4; font-size:clamp(12px,3.6vw,15px) }
+  nav li:first-child { flex:1.5 }
+  nav li:last-child { flex:1 }
+  nav span { display:block; font-size:.8em; text-transform:uppercase; letter-spacing:.12em }
   main { width:96% }
   h1 { margin-top:26px }
   .links { gap:9px; margin:20px 0 28px }
