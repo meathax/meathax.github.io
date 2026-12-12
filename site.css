@@ -39,17 +39,31 @@ header::after {
   position:absolute; bottom:0; width:100%; height:1px;
   background:linear-gradient(90deg,transparent,var(--edge),var(--accent),var(--edge),transparent);
 }
-.brand img { display:block; width:clamp(220px,23vw,288px); height:auto; filter:drop-shadow(0 3px 5px black) }
+.brand img { display:block; width:clamp(245px,28vw,360px); height:auto; filter:drop-shadow(0 3px 5px black) }
 nav ul { display:flex; margin:0; padding:0; list-style:none; gap:16px }
+nav li {
+  --rim:#a89478;
+  --cut:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+  padding:2px;
+  clip-path:var(--cut);
+  background:linear-gradient(160deg,var(--rim),#352c24 35%,var(--rim) 54%,#46382d 79%,var(--rim));
+}
+nav li:has([aria-current]),nav li:hover { --rim:var(--accent) }
+nav li:focus-within { background:white }
 nav a {
   display:block;
-  padding:10px 24px;
+  padding:11px 32px;
   font:650 clamp(21px,2.2vw,30px)/1.1 Grenze,Georgia,serif;
   color:#dfcfc0;
   text-shadow:0 2px 4px #000;
   text-align:center;
   position:relative;
+  clip-path:var(--cut);
+  background:linear-gradient(#282321,#0c0908 48%,#181410);
+  outline:1px solid #78675388;
+  outline-offset:-4px;
 }
+nav a:focus-visible { outline-offset:-5px !important }
 nav span {
   display:block; margin-top:5px;
   font:bold 11px/1.2 Georgia,serif;
@@ -59,14 +73,14 @@ nav a:hover { color:white }
 nav [aria-current] {
   color:var(--accent);
   text-shadow:0 2px 3px black,0 0 18px color-mix(in srgb,currentColor 45%,transparent);
-  background:radial-gradient(ellipse,#0009,transparent 75%);
+  background:linear-gradient(#211916,#070504 55%,#120c09); outline-color:var(--accent); box-shadow:inset 0 0 24px color-mix(in srgb,currentColor 32%,transparent);
 }
 nav [aria-current]::before, nav [aria-current]::after {
-  content:""; position:absolute; top:42%; left:4px; width:7px; height:7px;
+  content:""; position:absolute; top:45%; left:13px; width:7px; height:7px;
   background:currentColor; transform:rotate(45deg);
   box-shadow:0 0 0 2px black,0 0 0 3px var(--edge),0 0 10px currentColor;
 }
-nav [aria-current]::after { left:auto; right:4px }
+nav [aria-current]::after { left:auto; right:13px }
 body { position:relative; isolation:isolate }
 body::before {
   content:""; position:absolute; inset:0 0 auto; z-index:-1;
@@ -132,7 +146,7 @@ body:has(dialog[open]) { overflow:hidden }
   header { min-height:0; flex-direction:column; padding-top:15px; gap:6px }
   nav { width:100% }
   nav ul { justify-content:center }
-  nav a { padding:10px 0 14px; font-size:clamp(16px,4.9vw,22px) }
+  nav a { padding:12px 0; font-size:clamp(16px,4.9vw,22px) }
   nav li:first-child { flex:1.5 }
   nav li:last-child { flex:1 }
   nav span { font-size:10px }
@@ -234,10 +248,10 @@ h1 span::after { transform:rotate(180deg) }
 }
 @media(max-width:900px) {
   .features { column-gap:22px; font-size:15px }
-  nav ul { gap:4px }
+  nav ul { gap:8px }
 }
 @media(max-width:760px) {
   body::before { height:440px; background-position:center bottom; background-repeat:no-repeat; background-size:100% 370px; mask-image:linear-gradient(transparent 16%,black 39%,black 78%,transparent) }
   nav [aria-current]::before,nav [aria-current]::after { display:none }
-  nav [aria-current] { box-shadow:0 2px currentColor }
+  nav { padding-bottom:10px }
 }
