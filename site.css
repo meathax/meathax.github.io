@@ -113,3 +113,36 @@ body:has(dialog[open]) { overflow:hidden }
 }
 @media(max-width:540px) { section { grid-template-columns:1fr; gap:16px } }
 @media(prefers-reduced-motion:reduce) { * { transition:none !important } }
+
+h1 span {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:1em;
+  margin-top:6px;
+  color:var(--accent);
+  font:bold clamp(14px,2vw,24px) Georgia,serif;
+  text-transform:uppercase;
+  letter-spacing:.38em;
+  text-indent:.38em;
+  text-shadow:0 0 14px #ff730078;
+}
+h1 span::before,h1 span::after {
+  content:"";
+  width:min(14vw,130px);
+  height:1px;
+  background:linear-gradient(90deg,transparent,currentColor);
+}
+h1 span::after { transform:rotate(180deg) }
+.smash h1 span {
+  margin-top:max(-36px,-3vw);
+  font-family:Arial,sans-serif;
+  font-weight:900;
+  font-style:italic;
+  text-shadow:2px 2px #a00962,0 0 12px #00aaff;
+}
+.smash h1 span::before,.smash h1 span::after {
+  height:.55em;
+  width:1.5em;
+  background:repeating-linear-gradient(-65deg,var(--secondary) 0 .2em,transparent .2em .36em);
+}
