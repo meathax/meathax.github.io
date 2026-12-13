@@ -372,7 +372,17 @@ nav span, h1 span { white-space:nowrap }
   .gauntlet h1 span { letter-spacing:.07em }
 }
 
-.thief h1 { max-width:min(94%,920px); margin-top:12px }
+.thief h1 { max-width:min(94%,920px,80svh); margin-top:12px }
+.thief .gameplay { margin-top:16px; width:min(100%,880px,105svh) }
+@media(max-height:800px) {
+  .thief h1 { max-width:min(94%,max(350px,73svh)) }
+  .thief .coming { margin-block:12px; font-size:21px }
+}
+@media(max-height:600px) {
+  .thief h1 { margin-top:4px }
+  .thief .gameplay { margin-top:6px }
+  .thief .coming { padding-block:3px; margin-block:6px }
+}
 .thief h1 img { mask-image:linear-gradient(transparent,#000 8%) }
 .thief h1 span { color:var(--secondary); text-shadow:0 0 14px #008fa9 }
 .coming {
