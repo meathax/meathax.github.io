@@ -92,6 +92,20 @@ body::before {
 h1 { margin:clamp(16px,2vw,34px) auto 0; max-width:min(75vw,1040px); mix-blend-mode:screen }
 h1 img { width:100%; display:block; aspect-ratio:3; object-fit:contain }
 .gauntlet h1 img { mask-image:linear-gradient(transparent,#000 5%) }
+@media(min-width:761px) {
+  .gauntlet h1 { max-width:min(66vw,760px,80vh) }
+}
+.gameplay {
+  width:min(100%,880px,165svh);
+  margin:clamp(16px,2vw,26px) auto 0;
+  padding:5px;
+  background:linear-gradient(135deg,var(--accent),var(--edge) 15%,#301609 50%,var(--edge) 85%,var(--accent));
+  box-shadow:inset 0 0 0 1px var(--edge),0 0 28px #ef550026;
+}
+.gameplay iframe {
+  display:block; width:100%; aspect-ratio:16/9;
+  border:0; outline:3px solid #100905; background:black;
+}
 .links { justify-content:center; gap:14px; margin:22px 0 36px }
 .links:before,.links:after {
   content:""; flex:1; height:1px;
