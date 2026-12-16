@@ -75,8 +75,8 @@ header::after {
 nav { flex:1; max-width:1000px }
 nav ul {
   display:grid;
-  grid-template-columns:1.38fr 1fr 1fr 1.32fr 1fr .78fr;
-  margin:0; padding:0; list-style:none; gap:9px;
+  grid-template-columns:1.38fr 1fr 1fr 1.32fr 1fr 1.25fr .74fr;
+  margin:0; padding:0; list-style:none; gap:6px;
 }
 nav li {
   --rim:#a89478;
@@ -91,7 +91,7 @@ nav a {
   display:block;
   padding:10px 5px;
   white-space:nowrap;
-  font:650 clamp(17px,1.48vw,21px)/1.1 Grenze,Georgia,serif;
+  font:650 clamp(16px,1.38vw,19px)/1.1 Grenze,Georgia,serif;
   color:#dfcfc0;
   text-shadow:0 2px 4px #000;
   text-align:center;
@@ -107,13 +107,16 @@ nav span {
   font:bold clamp(9px,.72vw,10px)/1.2 Georgia,serif;
   text-transform:uppercase; letter-spacing:.04em;
 }
+nav .soon { color:#ffca79 }
 nav a:hover { color:white }
 nav [aria-current] {
   color:var(--accent);
   text-shadow:0 2px 3px black,0 0 18px color-mix(in srgb,currentColor 45%,transparent);
   background:linear-gradient(#211916,#070504 55%,#120c09); outline-color:var(--accent); box-shadow:inset 0 0 24px color-mix(in srgb,currentColor 32%,transparent);
 }
-nav [aria-current]::before, nav [aria-current]::after {
+/* Only the shorter project names have room for the side ornaments. */
+nav [aria-current]:where([href="smash-tv.html"],[href="in-the-hunt.html"],[href="thief-2.html"])::before,
+nav [aria-current]:where([href="smash-tv.html"],[href="in-the-hunt.html"],[href="thief-2.html"])::after {
   content:""; position:absolute; top:45%; left:10px; width:5px; height:5px;
   background:currentColor; transform:rotate(45deg);
   box-shadow:0 0 0 2px black,0 0 0 3px var(--edge),0 0 10px currentColor;
@@ -221,7 +224,8 @@ body:has(dialog[open]) { overflow:hidden }
   nav [aria-current]::before,nav [aria-current]::after { display:none }
 }
 @media(max-width:990px) {
-  nav ul { grid-template-columns:repeat(3,1fr); gap:5px }
+  nav ul { grid-template-columns:repeat(4,1fr); gap:5px }
+  nav li:last-child { grid-column:span 2 }
   nav a { font-size:clamp(15px,2.08vw,19px); padding:9px 1px }
   nav span { letter-spacing:.03em }
 }
@@ -231,6 +235,7 @@ body:has(dialog[open]) { overflow:hidden }
   .community a { gap:4px; min-height:42px }
   .community img { width:16px; height:16px }
   nav ul { grid-template-columns:1.03fr 1fr }
+  nav li:last-child span { display:inline; margin-left:.5em }
   nav a { font-size:clamp(15px,4.5vw,20px); padding:6px 1px }
   nav span { margin-top:3px; font-size:clamp(9px,2.45vw,11px) }
   main { width:96% }
@@ -396,3 +401,63 @@ nav span, h1 span { white-space:nowrap }
 }
 .thief .links a { background:linear-gradient(#0d292e,#040808) }
 .thief .features { margin-block:20px }
+
+.syndicate {
+  --backdrop:url("assets/syndicate-wars/backdrop.webp");
+  --accent:#63fbff;
+  --secondary:#dbabff;
+  --edge:#286576;
+  --glow:#071a23;
+  display:grid;
+  grid-template: auto 1fr / 100%;
+}
+.syndicate main, .syndicate::before { grid-area:2/1; margin-block:0 }
+.syndicate::before {
+  position:static;
+  margin-top:max(-80px,-5vw);
+  height:min(56.3vw,1100px);
+  background:linear-gradient(transparent 55%,#050505),var(--backdrop) center top/100% 100%;
+  mask-image:linear-gradient(transparent,black 14%);
+}
+.syndicate h1 { max-width:min(54vw,840px,max(400px,80svh)); margin-top:14px }
+.syndicate h1 span {
+  font-family:Consolas,monospace;
+  text-shadow:0 0 14px #00c5fc;
+  letter-spacing:.27em;
+  text-indent:.27em;
+}
+.syndicate .coming {
+  margin:16px auto;
+  padding:7px 1.3em;
+  color:#ffd78b;
+  background:linear-gradient(90deg,transparent,#271932 22% 78%,transparent);
+  border-image:linear-gradient(90deg,transparent,#ffb359,transparent) 1;
+  font:700 clamp(18px,1.8vw,28px)/1.1 Consolas,monospace;
+}
+.syndicate .gameplay { margin-top:0; width:min(100%,880px,105svh) }
+.syndicate .features { color:#e6f7ff; font-family:system-ui,sans-serif }
+.syndicate .features li::before {
+  background:var(--accent);
+  box-shadow:0 0 10px #08cdeb;
+}
+.syndicate .links a {
+  font:bold 16px Consolas,monospace;
+  background:linear-gradient(#121732,#050812);
+  outline:1px solid var(--edge); outline-offset:-5px;
+}
+.syndicate h2 {
+  margin:0 auto 18px; text-align:center;
+  font:700 clamp(16px,2vw,22px) Consolas,monospace;
+  color:var(--secondary); text-transform:uppercase; letter-spacing:.1em;
+}
+.comparisons { grid-template-columns:repeat(2,1fr) }
+.comparisons img { aspect-ratio:1012/524 }
+@media(max-width:760px) {
+  .syndicate::before { height:66vw }
+  .syndicate h1 { max-width:56vw; margin-top:20px }
+  .syndicate h1 span { font-size:clamp(12px,2.6vw,16px); letter-spacing:.13em; text-indent:.13em }
+  .syndicate .coming { margin:12px auto; font-size:17px }
+}
+@media(max-width:540px) {
+  .comparisons { grid-template-columns:1fr }
+}
