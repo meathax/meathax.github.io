@@ -107,6 +107,8 @@ nav span {
   font:bold clamp(9px,.72vw,10px)/1.2 Georgia,serif;
   text-transform:uppercase; letter-spacing:.04em;
 }
+/* The longest project name needs tighter letters to stay inside its button. */
+nav a[href="sin-and-punishment.html"] { letter-spacing:-.045em }
 nav .soon { color:#ffca79 }
 nav a:hover { color:white }
 nav [aria-current] {
