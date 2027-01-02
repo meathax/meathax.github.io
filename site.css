@@ -41,7 +41,7 @@ body {
   --glow:#320806;
 }
 .thief {
-  --backdrop:url("assets/thief-city.webp");
+  --backdrop:url("assets/thief-master-edition/backdrop.webp");
   --accent:#ffd58b;
   --secondary:#9ae6e8;
   --edge:#836037;
@@ -394,8 +394,28 @@ nav span, h1 span { white-space:nowrap }
   .thief .gameplay { margin-top:6px }
   .thief .coming { padding-block:3px; margin-block:6px }
 }
-.thief h1 img { mask-image:linear-gradient(transparent,#000 8%) }
-.thief h1 span { color:var(--secondary); text-shadow:0 0 14px #008fa9 }
+/* Keep the painting's proportions on every screen width. */
+.thief::before { background-size:cover; background-position:center 20% }
+@media(max-width:760px) { .thief::before { background-size:auto 370px; background-position:center bottom } }
+.thief h1 { mix-blend-mode:normal }
+.thief h1 img { aspect-ratio:auto; height:auto; filter:drop-shadow(0 4px 10px #000) drop-shadow(0 0 26px #000c) }
+.tagline {
+  margin:10px auto 0; text-align:center; color:#f3e3c6;
+  font:650 clamp(18px,1.9vw,26px)/1.2 Grenze,Georgia,serif;
+  letter-spacing:.06em; text-shadow:0 2px 4px #000,0 0 14px #000;
+}
+.games {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+  list-style:none; margin:28px 0 24px; padding:0;
+}
+.games li { position:relative; border:1px solid var(--edge); background:black; overflow:hidden }
+.games img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:60% center }
+.games span {
+  position:absolute; inset:auto 0 0; padding:40px 8px 14px; text-align:center;
+  color:var(--accent); background:linear-gradient(transparent,#000d 55%);
+  font:650 clamp(17px,1.75vw,22px)/1.1 Grenze,Georgia,serif; text-shadow:0 2px 4px #000;
+}
+@media(max-width:760px) { .games { grid-template-columns:repeat(2,1fr); gap:10px; margin:20px 2% } }
 .coming {
   width:fit-content; margin:18px auto; padding:7px 1em;
   text-align:center; color:var(--gold);
