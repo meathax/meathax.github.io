@@ -399,6 +399,11 @@ nav span, h1 span { white-space:nowrap }
 @media(max-width:760px) { .thief::before { background-size:auto 370px; background-position:center bottom } }
 .thief h1 { mix-blend-mode:normal }
 .thief h1 img { aspect-ratio:auto; height:auto; filter:drop-shadow(0 4px 10px #000) drop-shadow(0 0 26px #000c) }
+/* On a PC the logo stays clear of the clock and the whole trailer fits the first screen. */
+@media(min-width:761px) {
+  .thief h1 { max-width:min(62vw,920px,80svh) }
+  .thief .gameplay { width:min(100%,880px,max(600px,calc((100svh - 530px)*16/9))) }
+}
 .tagline {
   margin:10px auto 0; text-align:center; color:#f3e3c6;
   font:650 clamp(18px,1.9vw,26px)/1.2 Grenze,Georgia,serif;
